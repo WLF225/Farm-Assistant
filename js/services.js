@@ -55,3 +55,44 @@ function forecastUrl(lat, lon, format = "json") {
 async function forecast(lat, lon) {
   return (await getJson(forecastUrl(lat, lon))).daily;
 }
+// ---------- QuickChart: the harvest-score chart ----------
+
+const QUICKCHART = "https://quickchart.io/chart";
+const COLORS = { good: "#2f7d3a", ok: "#e0a21b", avoid: "#b3261e" };
+const RAIN_SCALE_MM = 10;
+const RAIN_BAR_DEPTH = 30;// The wettest day reaches
+
+// Skip dry days don't sabotaging the chart
+function rainLabel(rainMm) {
+  return rainMm >= 1 ? `${Math.round(rainMm * 10) / 10} مم` : "";
+}
+
+//Return JS text so QuickChart keeps the formatter and tick callbacks
+function chartSettings(days, labels) {
+  const mostRain = Math.max(RAIN_SCALE_MM, ...days.map((day) => day.rain_mm)); // Use one scale for the week to make the rainy days easily comparable
+  const list = (values) => JSON.stringify(values);// JSON encoding keeps data safe in the chart
+  return `{
+  type: 'bar',
+  data: {
+    labels: ${list(labels)},
+    datasets: [
+      { data: ${list(days.map((day) => day.score))}, backgroundColor: ${list(days.map((day) => COLORS[day.label]))} },
+      { data: ${list(days.map((day) => -Math.round(day.rain_mm / mostRain * RAIN_BAR_DEPTH * 10) / 10))}, backgroundColor: '#8aa0b4' }
+    ]
+  },
+  options: {
+    legend: { display: false },
+    title: { display: true, text: 'درجة قطف الزيتون (من 100)، والمطر تحت الخط', fontFamily: 'Noto Sans Arabic', fontSize: 16 },
+    plugins: {
+      datalabels: { display: (ctx) => ctx.datasetIndex === 1, anchor: 'start', align: 'bottom',
+                    color: '#737373', font: { family: 'Noto Sans Arabic', size: 12 },
+                    formatter: (value, ctx) => ${list(days.map((day) => rainLabel(day.rain_mm)))}[ctx.dataIndex] }
+    },
+    scales: {
+      xAxes: [{ stacked: true, ticks: { reverse: true, fontFamily: 'Noto Sans Arabic', fontSize: 13 } }],
+      yAxes: [{ stacked: true, position: 'right',
+                ticks: { min: ${-(RAIN_BAR_DEPTH + 10)}, max: 100, stepSize: 10, callback: (value) => value < 0 ? '' : value } }]
+    }
+  }
+}`;
+}
