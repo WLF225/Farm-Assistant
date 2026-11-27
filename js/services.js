@@ -5,6 +5,26 @@ async function getJson(url) {
   return answer.json();
 }
 
+// ---------- GeoNames: suggestions while typing ----------
+
+const GEONAMES = "https://secure.geonames.org/searchJSON";
+const GEONAMES_USERNAME = "wlf22";
+
+async function suggestVillages(text) {
+  const params = new URLSearchParams({
+    name_startsWith: text, country: "PS", featureClass: "P", maxRows: 8,
+    lang: "ar", style: "FULL", orderby: "relevance", username: GEONAMES_USERNAME,
+  });
+  const data = await getJson(`${GEONAMES}?${params}`);
+  // on errors GeoNames sends "status" instead
+  return (data.geonames || []).map((place) => ({
+    name: place.name,
+    area: place.adminName2 || place.adminName1 || "",
+    lat: Number(place.lat),
+    lon: Number(place.lng),
+  }));
+}
+
 // The web service that convert village names to coordinates
 const NOMINATIM = "https://nominatim.openstreetmap.org/search";
 const foundPlaces = new Map();
