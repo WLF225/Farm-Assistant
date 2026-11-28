@@ -44,16 +44,20 @@ const OPEN_METEO = "https://api.open-meteo.com/v1/forecast";
 // The weather fields we ask Open-Meteo for
 const DAILY = "temperature_2m_max,temperature_2m_min,precipitation_sum,"
             + "precipitation_probability_max,wind_speed_10m_max";
+ // working hours temperature, wind and rain
+const HOURLY = "temperature_2m,precipitation,precipitation_probability,wind_speed_10m";
 
+// format: json, csv or xlsx
 function forecastUrl(lat, lon, format = "json") {
   const params = new URLSearchParams({
     latitude: lat, longitude: lon, daily: DAILY, timezone: "auto", forecast_days: 7, format,
   });
+  if (format === "json") params.set("hourly", HOURLY); // downloads stay daily only
   return `${OPEN_METEO}?${params}`;
 }
 
 async function forecast(lat, lon) {
-  return (await getJson(forecastUrl(lat, lon))).daily;
+  return (await getJson(forecastUrl(lat, lon)));
 }
 // ---------- QuickChart: the harvest-score chart ----------
 
