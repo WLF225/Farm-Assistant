@@ -4,12 +4,99 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>مساعد المزارع</title>
-  <script src="js/services.js" defer></script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&family=Noto+Naskh+Arabic:wght@600&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="js/score.js" defer></script>
+  <script src="js/services.js" defer></script>
+  <script src="js/page.js" defer></script>
 </head>
 <body>
 <div class="page">
+
+  <header class="head">
+    <h1 class="title">مساعد المزارع</h1>
+    <p class="subtitle">يحدد لك أفضل يوم لقطف الزيتون هذا الأسبوع حسب الطقس في قريتك</p>
+
+    <form id="search-form" class="search">
+      <input id="village" list="suggestions" placeholder="مثلاً: سلفيت" aria-label="اسم القرية أو البلدة" autocomplete="off">
+      <datalist id="suggestions"></datalist>
+      <button id="check">افحص</button>
+    </form>
+
+    <p id="status"></p>
+    <p id="place" class="place" hidden></p>
+    <p id="hint" class="hint" hidden>ليست قريتك؟ أضف اسم المحافظة، مثلاً: سلفيت نابلس</p>
+  </header>
+
+  <main id="results" hidden>
+    <div class="two-columns">
+      <section class="sheet">
+        <h2 id="best-label" class="sheet-label">أفضل يوم للقطف</h2>
+        <p id="best-weekday" class="sheet-weekday"></p>
+        <p id="best-number" class="sheet-number"></p>
+        <p id="best-month" class="sheet-month"></p>
+        <p id="best-reason" class="sheet-reason"></p>
+        <p id="best-score" class="sheet-score"></p>
+      </section>
+
+      <section class="map">
+        <iframe id="map" title="خريطة القرية من OpenStreetMap"></iframe>
+        <span id="coords" class="coords" dir="ltr"></span>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>درجة القطف لكل يوم</h2>
+      <img id="chart" class="chart" alt="أعمدة درجة القطف لكل يوم، والمطر تحت الخط">
+    </section>
+
+    <div class="two-columns">
+      <section class="box">
+        <p class="muted">مطر الأسبوع في ساعات العمل</p>
+        <p id="rain-total" class="big-number"></p>
+      </section>
+      <section class="box">
+        <p class="muted">أعلى معدل ريح في ساعات العمل</p>
+        <p id="wind-max" class="big-number"></p>
+        <p id="wind-day" class="muted"></p>
+      </section>
+    </div>
+
+    <section>
+      <h2>الأسبوع يوماً بيوم</h2>
+      <p class="muted">المطر والريح والحرارة في ساعات العمل، من 7 صباحاً حتى 5 مساءً</p>
+      <table class="card">
+        <thead>
+          <tr>
+            <th>اليوم</th>
+            <th>التاريخ</th>
+            <th>الدرجة</th>
+            <th>الحالة</th>
+            <th>المطر</th>
+            <th>الريح</th>
+            <th>الحرارة</th>
+          </tr>
+        </thead>
+        <tbody id="days"></tbody>
+      </table>
+    </section>
+
+    <div class="two-columns">
+      <section class="box">
+        <p>نزّل المخطط</p>
+        <p class="muted">صورة درجة القطف لترسلها أو تطبعها</p>
+        <a id="download-png" class="button main" download="chart.png">PNG <small>للواتساب</small></a>
+        <a id="download-pdf" class="button" download="chart.pdf">PDF <small>للطباعة</small></a>
+        <a id="download-svg" class="button" download="chart.svg">SVG <small>بدقة عالية</small></a>
+      </section>
+      <section class="box">
+        <p>نزّل جدول الطقس</p>
+        <p class="muted">توقعات الأيام السبعة كما وصلت من Open-Meteo</p>
+        <a id="download-xlsx" class="button" download="forecast.xlsx">إكسل <small>جدول</small></a>
+        <a id="download-csv" class="button" download="forecast.csv">CSV <small>ملف نصي</small></a>
+      </section>
+    </div>
+  </main>
 
   <footer class="credits" dir="ltr">
     <a href="https://www.geonames.org/" target="_blank">GeoNames</a>
