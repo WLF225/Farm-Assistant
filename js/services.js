@@ -100,3 +100,11 @@ function chartSettings(days, labels) {
   }
 }`;
 }
+
+// format: png, pdf or svg
+function chartUrl(days, labels, format = "png") {
+  const params = new URLSearchParams({
+    c: chartSettings(days, labels), format, width: 700, height: 400, backgroundColor: "white",
+  });
+  return `${QUICKCHART}?${params}`;
+}
