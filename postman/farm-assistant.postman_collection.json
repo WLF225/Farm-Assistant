@@ -1,0 +1,1340 @@
+{
+  "info": {
+    "_postman_id": "981b6058-79c6-4c36-99e5-a3b576b6123d",
+    "name": "Farm Assistant",
+    "description": "This README covers the four APIs used by the Farm Assistant page: Nominatim, Open-Meteo, QuickChart, and GeoNames It also includes a saved example response for each request",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Nominatim",
+      "description": "Uses OpenStreetMap’s Nominatim service for address searches and reverse lookups, each request includes a User-Agent header, and requests are kept to one per second",
+      "item": [
+        {
+          "name": "Search Burqin (JSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "User-Agent",
+                "value": "FarmAssistant/1.0 (COM4381 student project)",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://nominatim.openstreetmap.org/search?q=Burqin&countrycodes=ps&format=json&limit=1"
+            },
+            "description": "The /search endpoint converts a place name into coordinates and returns matching results as a JSON array set format=json, use countrycodes to limit the search to Palestine, and use limit to control the number of results. Nominatim also requires a descriptive User-Agent header"
+          },
+          "response": [
+            {
+              "name": "Example: 200 OK, JSON (real API response)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "User-Agent",
+                    "value": "FarmAssistant/1.0 (COM4381 student project)",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "https://nominatim.openstreetmap.org/search?q=Burqin&countrycodes=ps&format=json&limit=1"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "487"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Server",
+                  "value": "gunicorn/asgi"
+                },
+                {
+                  "key": "x-nominatim-server",
+                  "value": "poldi.openstreetmap.org"
+                },
+                {
+                  "key": "Accept-Ranges",
+                  "value": "bytes"
+                },
+                {
+                  "key": "Age",
+                  "value": "0"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 19:13:15 GMT"
+                },
+                {
+                  "key": "Via",
+                  "value": "1.1 varnish"
+                },
+                {
+                  "key": "X-Served-By",
+                  "value": "cache-mrs1530042-MRS"
+                },
+                {
+                  "key": "X-Cache",
+                  "value": "MISS"
+                },
+                {
+                  "key": "X-Cache-Hits",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Timer",
+                  "value": "S1795633995.000920,VS0,VE501"
+                },
+                {
+                  "key": "Vary",
+                  "value": "accept-language, Accept-Encoding"
+                },
+                {
+                  "key": "Strict-Transport-Security",
+                  "value": "max-age=300"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "[{\"place_id\":208863541,\"licence\":\"Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright\",\"osm_type\":\"node\",\"osm_id\":332784993,\"lat\":\"32.4561363\",\"lon\":\"35.2606633\",\"class\":\"place\",\"type\":\"village\",\"place_rank\":19,\"importance\":0.4067355164056416,\"addresstype\":\"village\",\"name\":\"برقين\",\"display_name\":\"برقين, منطقة أ, الضفة الغربية, 202, الأراضي الفلسطينية\",\"boundingbox\":[\"32.4361363\",\"32.4761363\",\"35.2406633\",\"35.2806633\"]}]"
+            }
+          ]
+        },
+        {
+          "name": "Search Burqin (XML)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "User-Agent",
+                "value": "FarmAssistant/1.0 (COM4381 student project)",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://nominatim.openstreetmap.org/search?q=Burqin&countrycodes=ps&format=xml&limit=1"
+            },
+            "description": "Uses the same GET /search endpoint, but returns an XML searchresults document when format=xml is set The query parameter selects the response format, so the URI stays the same"
+          },
+          "response": [
+            {
+              "name": "Example: 200 OK, XML (real API response)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "User-Agent",
+                    "value": "FarmAssistant/1.0 (COM4381 student project)",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "https://nominatim.openstreetmap.org/search?q=Burqin&countrycodes=ps&format=xml&limit=1"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "xml",
+              "header": [
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "796"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "text/xml; charset=utf-8"
+                },
+                {
+                  "key": "Server",
+                  "value": "gunicorn/asgi"
+                },
+                {
+                  "key": "x-nominatim-server",
+                  "value": "poldi.openstreetmap.org"
+                },
+                {
+                  "key": "Accept-Ranges",
+                  "value": "bytes"
+                },
+                {
+                  "key": "Age",
+                  "value": "0"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 19:13:18 GMT"
+                },
+                {
+                  "key": "Via",
+                  "value": "1.1 varnish"
+                },
+                {
+                  "key": "X-Served-By",
+                  "value": "cache-mrs1530029-MRS"
+                },
+                {
+                  "key": "X-Cache",
+                  "value": "MISS"
+                },
+                {
+                  "key": "X-Cache-Hits",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Timer",
+                  "value": "S1795633998.866159,VS0,VE534"
+                },
+                {
+                  "key": "Vary",
+                  "value": "accept-language, Accept-Encoding"
+                },
+                {
+                  "key": "Strict-Transport-Security",
+                  "value": "max-age=300"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<searchresults timestamp=\"Wed, 25 Nov 2026 19:13:18 +00:00\" attribution=\"Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright\" querystring=\"Burqin\" more_url=\"https://nominatim.openstreetmap.org/search?q=Burqin&amp;addressdetails=1&amp;limit=2&amp;countrycodes=ps&amp;exclude_place_ids=N332784993&amp;format=xml\" exclude_place_ids=\"N332784993\"><place place_id=\"208863541\" osm_type=\"node\" osm_id=\"332784993\" ref=\"برقين\" lat=\"32.4561363\" lon=\"35.2606633\" boundingbox=\"32.4361363,32.4761363,35.2406633,35.2806633\" place_rank=\"19\" address_rank=\"16\" display_name=\"برقين, منطقة أ, الضفة الغربية, 202, الأراضي الفلسطينية\" class=\"place\" type=\"village\" importance=\"0.4067355164056416\" /></searchresults>"
+            }
+          ]
+        },
+        {
+          "name": "Search Burqin (GeoJSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "User-Agent",
+                "value": "FarmAssistant/1.0 (COM4381 student project)",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://nominatim.openstreetmap.org/search?q=Burqin&countrycodes=ps&format=geojson&limit=1"
+            },
+            "description": "Same GET /search with format=geojson. Returns a GeoJSON FeatureCollection, a standard geo format that map libraries (Leaflet, MapLibre) read directly."
+          },
+          "response": [
+            {
+              "name": "Example: 200 OK, GeoJSON (real API response)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "User-Agent",
+                    "value": "FarmAssistant/1.0 (COM4381 student project)",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "https://nominatim.openstreetmap.org/search?q=Burqin&countrycodes=ps&format=geojson&limit=1"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "578"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Server",
+                  "value": "gunicorn/asgi"
+                },
+                {
+                  "key": "x-nominatim-server",
+                  "value": "dulcy.openstreetmap.org"
+                },
+                {
+                  "key": "Accept-Ranges",
+                  "value": "bytes"
+                },
+                {
+                  "key": "Age",
+                  "value": "0"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 19:13:20 GMT"
+                },
+                {
+                  "key": "Via",
+                  "value": "1.1 varnish"
+                },
+                {
+                  "key": "X-Served-By",
+                  "value": "cache-mrs1530060-MRS"
+                },
+                {
+                  "key": "X-Cache",
+                  "value": "MISS"
+                },
+                {
+                  "key": "X-Cache-Hits",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Timer",
+                  "value": "S1795634001.733479,VS0,VE95"
+                },
+                {
+                  "key": "Vary",
+                  "value": "accept-language, Accept-Encoding"
+                },
+                {
+                  "key": "Strict-Transport-Security",
+                  "value": "max-age=300"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"type\":\"FeatureCollection\",\"licence\":\"Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright\",\"features\":[{\"type\":\"Feature\",\"properties\":{\"place_id\":212901564,\"osm_type\":\"node\",\"osm_id\":332784993,\"place_rank\":19,\"category\":\"place\",\"type\":\"village\",\"importance\":0.4067355164056416,\"addresstype\":\"village\",\"name\":\"برقين\",\"display_name\":\"برقين, منطقة أ, الضفة الغربية, 202, الأراضي الفلسطينية\"},\"bbox\":[35.2406633,32.4361363,35.2806633,32.4761363],\"geometry\":{\"type\": \"Point\",\"coordinates\": [35.2606633, 32.4561363]}}]}"
+            }
+          ]
+        },
+        {
+          "name": "Reverse geocode (English)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "User-Agent",
+                "value": "FarmAssistant/1.0 (COM4381 student project)",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://nominatim.openstreetmap.org/reverse?lat={{lat}}&lon={{lon}}&format=jsonv2&accept-language=en"
+            },
+            "description": "Uses GET /reverse to find the nearest place for the given coordinates. Set format=jsonv2 for a structured JSON response and accept-language=en to request English place names"
+          },
+          "response": [
+            {
+              "name": "Example: 200 OK, JSON (real API response)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "User-Agent",
+                    "value": "FarmAssistant/1.0 (COM4381 student project)",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "https://nominatim.openstreetmap.org/reverse?lat={{lat}}&lon={{lon}}&format=jsonv2&accept-language=en"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "828"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Server",
+                  "value": "gunicorn/asgi"
+                },
+                {
+                  "key": "x-nominatim-server",
+                  "value": "poldi.openstreetmap.org"
+                },
+                {
+                  "key": "Accept-Ranges",
+                  "value": "bytes"
+                },
+                {
+                  "key": "Age",
+                  "value": "0"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 19:13:23 GMT"
+                },
+                {
+                  "key": "Via",
+                  "value": "1.1 varnish"
+                },
+                {
+                  "key": "X-Served-By",
+                  "value": "cache-mrs1530054-MRS"
+                },
+                {
+                  "key": "X-Cache",
+                  "value": "MISS"
+                },
+                {
+                  "key": "X-Cache-Hits",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Timer",
+                  "value": "S1795634003.134196,VS0,VE549"
+                },
+                {
+                  "key": "Vary",
+                  "value": "accept-language, Accept-Encoding"
+                },
+                {
+                  "key": "Strict-Transport-Security",
+                  "value": "max-age=300"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"place_id\":208127926,\"licence\":\"Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright\",\"osm_type\":\"node\",\"osm_id\":5078872524,\"lat\":\"32.2201307\",\"lon\":\"35.2500473\",\"category\":\"amenity\",\"type\":\"school\",\"place_rank\":30,\"importance\":6.421683070110655e-05,\"addresstype\":\"amenity\",\"name\":\"مدرسة مهند المصري\",\"display_name\":\"مدرسة مهند المصري, Sharia Al-Mamun, Nablus - City Center, Old City, Nablus, Area A, West Bank, 803, Palestinian Territories\",\"address\":{\"amenity\":\"مدرسة مهند المصري\",\"road\":\"Sharia Al-Mamun\",\"neighbourhood\":\"Nablus - City Center\",\"suburb\":\"Old City\",\"town\":\"Nablus\",\"county\":\"Area A\",\"region\":\"West Bank\",\"postcode\":\"803\",\"country\":\"Palestinian Territories\",\"country_code\":\"ps\"},\"boundingbox\":[\"32.2200807\",\"32.2201807\",\"35.2499973\",\"35.2500973\"]}"
+            }
+          ]
+        },
+        {
+          "name": "Reverse geocode (Arabic)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "User-Agent",
+                "value": "FarmAssistant/1.0 (COM4381 student project)",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://nominatim.openstreetmap.org/reverse?lat={{lat}}&lon={{lon}}&format=jsonv2&accept-language=ar"
+            },
+            "description": "Uses the same GET /reverse endpoint, with accept-language=ar to return place names and addresses in Arabic"
+          },
+          "response": [
+            {
+              "name": "Example: 200 OK, JSON (real API response)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "User-Agent",
+                    "value": "FarmAssistant/1.0 (COM4381 student project)",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "https://nominatim.openstreetmap.org/reverse?lat={{lat}}&lon={{lon}}&format=jsonv2&accept-language=ar"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "992"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Server",
+                  "value": "gunicorn/asgi"
+                },
+                {
+                  "key": "x-nominatim-server",
+                  "value": "longma.openstreetmap.org"
+                },
+                {
+                  "key": "Accept-Ranges",
+                  "value": "bytes"
+                },
+                {
+                  "key": "Age",
+                  "value": "0"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 19:13:26 GMT"
+                },
+                {
+                  "key": "Via",
+                  "value": "1.1 varnish"
+                },
+                {
+                  "key": "X-Served-By",
+                  "value": "cache-mrs1530046-MRS"
+                },
+                {
+                  "key": "X-Cache",
+                  "value": "MISS"
+                },
+                {
+                  "key": "X-Cache-Hits",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Timer",
+                  "value": "S1795634006.967529,VS0,VE131"
+                },
+                {
+                  "key": "Vary",
+                  "value": "accept-language, Accept-Encoding"
+                },
+                {
+                  "key": "Strict-Transport-Security",
+                  "value": "max-age=300"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"place_id\":210872773,\"licence\":\"Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright\",\"osm_type\":\"node\",\"osm_id\":5078872524,\"lat\":\"32.2201307\",\"lon\":\"35.2500473\",\"category\":\"amenity\",\"type\":\"school\",\"place_rank\":30,\"importance\":6.421683070110655e-05,\"addresstype\":\"amenity\",\"name\":\"مدرسة مهند المصري\",\"display_name\":\"مدرسة مهند المصري, شارع المأمون, نابلس - مركز المدينة, البلدة القديمة, نابلس, منطقة أ, الضفة الغربية, 803, الأراضي الفلسطينية\",\"address\":{\"amenity\":\"مدرسة مهند المصري\",\"road\":\"شارع المأمون\",\"neighbourhood\":\"نابلس - مركز المدينة\",\"suburb\":\"البلدة القديمة\",\"town\":\"نابلس\",\"county\":\"منطقة أ\",\"region\":\"الضفة الغربية\",\"postcode\":\"803\",\"country\":\"الأراضي الفلسطينية\",\"country_code\":\"ps\"},\"boundingbox\":[\"32.2200807\",\"32.2201807\",\"35.2499973\",\"35.2500973\"]}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Open-Meteo",
+      "description": "Provides weather and evapotranspiration forecasts through Open-Meteo. The same forecast endpoint can return different formats and sets of fields",
+      "item": [
+        {
+          "name": "Forecast 7 days (JSON)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.open-meteo.com/v1/forecast?latitude={{lat}}&longitude={{lon}}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,et0_fao_evapotranspiration&timezone=auto&forecast_days=7"
+            },
+            "description": "GET /v1/forecast returns a forecast for the requested latitude and longitude. The daily parameter selects the forecast variables, timezone=auto uses the location’s time zone, and forecast_days=7 sets a seven-day forecast. The response is JSON by default"
+          },
+          "response": [
+            {
+              "name": "Example: 200 OK, JSON (real API response)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.open-meteo.com/v1/forecast?latitude={{lat}}&longitude={{lon}}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,et0_fao_evapotranspiration&timezone=auto&forecast_days=7"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 19:13:28 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "X-RateLimit-Cost",
+                  "value": "1.0"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "600.0"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "599.0"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1795634068"
+                },
+                {
+                  "key": "X-RateLimit-Window",
+                  "value": "60"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"latitude\":32.238476,\"longitude\":35.2221,\"generationtime_ms\":0.4106760025024414,\"utc_offset_seconds\":7200,\"timezone\":\"Asia/Hebron\",\"timezone_abbreviation\":\"GMT+2\",\"elevation\":579.0,\"daily_units\":{\"time\":\"iso8601\",\"temperature_2m_max\":\"°C\",\"temperature_2m_min\":\"°C\",\"precipitation_sum\":\"mm\",\"precipitation_probability_max\":\"%\",\"wind_speed_10m_max\":\"km/h\",\"et0_fao_evapotranspiration\":\"mm\"},\"daily\":{\"time\":[\"2026-11-25\",\"2026-11-26\",\"2026-11-27\",\"2026-11-28\",\"2026-11-29\",\"2026-11-30\",\"2026-12-01\"],\"temperature_2m_max\":[19.1,22.4,24.6,24.8,20.1,23.1,18.0],\"temperature_2m_min\":[11.4,10.5,14.3,12.8,11.7,10.5,13.2],\"precipitation_sum\":[0.20,0.00,0.00,0.00,0.00,0.90,2.10],\"precipitation_probability_max\":[8,0,0,0,13,31,75],\"wind_speed_10m_max\":[16.5,13.0,10.1,7.7,18.9,15.9,19.9],\"et0_fao_evapotranspiration\":[1.85,2.92,3.10,2.26,2.03,3.09,2.52]}}"
+            }
+          ]
+        },
+        {
+          "name": "Forecast 7 days (CSV)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.open-meteo.com/v1/forecast?latitude={{lat}}&longitude={{lon}}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,et0_fao_evapotranspiration&timezone=auto&forecast_days=7&format=csv"
+            },
+            "description": "Uses the same /v1/forecast endpoint with format=csv to return the forecast as text/csv, which can be imported into a spreadsheet"
+          },
+          "response": [
+            {
+              "name": "Example: 200 OK, CSV (real API response)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.open-meteo.com/v1/forecast?latitude={{lat}}&longitude={{lon}}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,et0_fao_evapotranspiration&timezone=auto&forecast_days=7&format=csv"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 19:13:28 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "text/csv; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "content-disposition",
+                  "value": "attachment; filename=\"open-meteo-32.24N35.22E579m.csv\""
+                },
+                {
+                  "key": "X-RateLimit-Cost",
+                  "value": "1.0"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "600.0"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "598.0"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1795634068"
+                },
+                {
+                  "key": "X-RateLimit-Window",
+                  "value": "60"
+                }
+              ],
+              "cookie": [],
+              "body": "latitude,longitude,elevation,utc_offset_seconds,timezone,timezone_abbreviation\n32.238476,35.2221,579.0,7200,Asia/Hebron,GMT+2\n\ntime,temperature_2m_max (°C),temperature_2m_min (°C),precipitation_sum (mm),precipitation_probability_max (%),wind_speed_10m_max (km/h),et0_fao_evapotranspiration (mm)\n2026-11-25,19.1,11.4,0.20,8,16.5,1.85\n2026-11-26,22.4,10.5,0.00,0,13.0,2.92\n2026-11-27,24.6,14.3,0.00,0,10.1,3.10\n2026-11-28,24.8,12.8,0.00,0,7.7,2.26\n2026-11-29,20.1,11.7,0.00,13,18.9,2.03\n2026-11-30,23.1,10.5,0.90,31,15.9,3.09\n2026-12-01,18.0,13.2,2.10,75,19.9,2.52\n"
+            }
+          ]
+        },
+        {
+          "name": "Forecast 7 days (XLSX)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.open-meteo.com/v1/forecast?latitude={{lat}}&longitude={{lon}}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,et0_fao_evapotranspiration&timezone=auto&forecast_days=7&format=xlsx"
+            },
+            "description": "Uses the same `/v1/forecast` endpoint with `format=xlsx` to return an Excel workbook. The format parameter lets the endpoint provide the forecast in different media types"
+          },
+          "response": [
+            {
+              "name": "Example: 200 OK, XLSX (binary, real API response)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.open-meteo.com/v1/forecast?latitude={{lat}}&longitude={{lon}}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,et0_fao_evapotranspiration&timezone=auto&forecast_days=7&format=xlsx"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "raw",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 19:13:28 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "2808"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "content-disposition",
+                  "value": "attachment; filename=\"open-meteo-32.24N35.22E579m.xlsx\""
+                },
+                {
+                  "key": "X-RateLimit-Cost",
+                  "value": "1.0"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "600.0"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "597.0"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1795634068"
+                },
+                {
+                  "key": "X-RateLimit-Window",
+                  "value": "60"
+                }
+              ],
+              "cookie": [],
+              "body": "(binary XLSX file)"
+            }
+          ]
+        },
+        {
+          "name": "Forecast with hourly soil moisture",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.open-meteo.com/v1/forecast?latitude={{lat}}&longitude={{lon}}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,et0_fao_evapotranspiration&timezone=auto&forecast_days=7&hourly=soil_moisture_0_to_1cm"
+            },
+            "description": "Adds `hourly=soil_moisture_0_to_1cm` to the same `/v1/forecast` request. This selects hourly soil moisture data, so the response includes an `hourly` section alongside the daily forecast"
+          },
+          "response": [
+            {
+              "name": "Example: 200 OK, JSON (real API response)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.open-meteo.com/v1/forecast?latitude={{lat}}&longitude={{lon}}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,et0_fao_evapotranspiration&timezone=auto&forecast_days=7&hourly=soil_moisture_0_to_1cm"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 19:13:29 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "X-RateLimit-Cost",
+                  "value": "1.0"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "600.0"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "596.0"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1795634068"
+                },
+                {
+                  "key": "X-RateLimit-Window",
+                  "value": "60"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"latitude\":32.238476,\"longitude\":35.2221,\"generationtime_ms\":0.3974437713623047,\"utc_offset_seconds\":7200,\"timezone\":\"Asia/Hebron\",\"timezone_abbreviation\":\"GMT+2\",\"elevation\":579.0,\"hourly_units\":{\"time\":\"iso8601\",\"soil_moisture_0_to_1cm\":\"m³/m³\"},\"hourly\":{\"time\":[\"2026-11-25T00:00\",\"2026-11-25T01:00\",\"2026-11-25T02:00\",\"2026-11-25T03:00\",\"2026-11-25T04:00\",\"2026-11-25T05:00\",\"2026-11-25T06:00\",\"2026-11-25T07:00\",\"2026-11-25T08:00\",\"2026-11-25T09:00\",\"2026-11-25T10:00\",\"2026-11-25T11:00\",\"2026-11-25T12:00\",\"2026-11-25T13:00\",\"2026-11-25T14:00\",\"2026-11-25T15:00\",\"2026-11-25T16:00\",\"2026-11-25T17:00\",\"2026-11-25T18:00\",\"2026-11-25T19:00\",\"2026-11-25T20:00\",\"2026-11-25T21:00\",\"2026-11-25T22:00\",\"2026-11-25T23:00\",\"2026-11-26T00:00\",\"2026-11-26T01:00\",\"2026-11-26T02:00\",\"2026-11-26T03:00\",\"2026-11-26T04:00\",\"2026-11-26T05:00\",\"2026-11-26T06:00\",\"2026-11-26T07:00\",\"2026-11-26T08:00\",\"2026-11-26T09:00\",\"2026-11-26T10:00\",\"2026-11-26T11:00\",\"2026-11-26T12:00\",\"2026-11-26T13:00\",\"2026-11-26T14:00\",\"2026-11-26T15:00\",\"2026-11-26T16:00\",\"2026-11-26T17:00\",\"2026-11-26T18:00\",\"2026-11-26T19:00\",\"2026-11-26T20:00\",\"2026-11-26T21:00\",\"2026-11-26T22:00\",\"2026-11-26T23:00\",\"2026-11-27T00:00\",\"2026-11-27T01:00\",\"2026-11-27T02:00\",\"2026-11-27T03:00\",\"2026-11-27T04:00\",\"2026-11-27T05:00\",\"2026-11-27T06:00\",\"2026-11-27T07:00\",\"2026-11-27T08:00\",\"2026-11-27T09:00\",\"2026-11-27T10:00\",\"2026-11-27T11:00\",\"2026-11-27T12:00\",\"2026-11-27T13:00\",\"2026-11-27T14:00\",\"2026-11-27T15:00\",\"2026-11-27T16:00\",\"2026-11-27T17:00\",\"2026-11-27T18:00\",\"2026-11-27T19:00\",\"2026-11-27T20:00\",\"2026-11-27T21:00\",\"2026-11-27T22:00\",\"2026-11-27T23:00\",\"2026-11-28T00:00\",\"2026-11-28T01:00\",\"2026-11-28T02:00\",\"2026-11-28T03:00\",\"2026-11-28T04:00\",\"2026-11-28T05:00\",\"2026-11-28T06:00\",\"2026-11-28T07:00\",\"2026-11-28T08:00\",\"2026-11-28T09:00\",\"2026-11-28T10:00\",\"2026-11-28T11:00\",\"2026-11-28T12:00\",\"2026-11-28T13:00\",\"2026-11-28T14:00\",\"2026-11-28T15:00\",\"2026-11-28T16:00\",\"2026-11-28T17:00\",\"2026-11-28T18:00\",\"2026-11-28T19:00\",\"2026-11-28T20:00\",\"2026-11-28T21:00\",\"2026-11-28T22:00\",\"2026-11-28T23:00\",\"2026-11-29T00:00\",\"2026-11-29T01:00\",\"2026-11-29T02:00\",\"2026-11-29T03:00\",\"2026-11-29T04:00\",\"2026-11-29T05:00\",\"2026-11-29T06:00\",\"2026-11-29T07:00\",\"2026-11-29T08:00\",\"2026-11-29T09:00\",\"2026-11-29T10:00\",\"2026-11-29T11:00\",\"2026-11-29T12:00\",\"2026-11-29T13:00\",\"2026-11-29T14:00\",\"2026-11-29T15:00\",\"2026-11-29T16:00\",\"2026-11-29T17:00\",\"2026-11-29T18:00\",\"2026-11-29T19:00\",\"2026-11-29T20:00\",\"2026-11-29T21:00\",\"2026-11-29T22:00\",\"2026-11-29T23:00\",\"2026-11-30T00:00\",\"2026-11-30T01:00\",\"2026-11-30T02:00\",\"2026-11-30T03:00\",\"2026-11-30T04:00\",\"2026-11-30T05:00\",\"2026-11-30T06:00\",\"2026-11-30T07:00\",\"2026-11-30T08:00\",\"2026-11-30T09:00\",\"2026-11-30T10:00\",\"2026-11-30T11:00\",\"2026-11-30T12:00\",\"2026-11-30T13:00\",\"2026-11-30T14:00\",\"2026-11-30T15:00\",\"2026-11-30T16:00\",\"2026-11-30T17:00\",\"2026-11-30T18:00\",\"2026-11-30T19:00\",\"2026-11-30T20:00\",\"2026-11-30T21:00\",\"2026-11-30T22:00\",\"2026-11-30T23:00\",\"2026-12-01T00:00\",\"2026-12-01T01:00\",\"2026-12-01T02:00\",\"2026-12-01T03:00\",\"2026-12-01T04:00\",\"2026-12-01T05:00\",\"2026-12-01T06:00\",\"2026-12-01T07:00\",\"2026-12-01T08:00\",\"2026-12-01T09:00\",\"2026-12-01T10:00\",\"2026-12-01T11:00\",\"2026-12-01T12:00\",\"2026-12-01T13:00\",\"2026-12-01T14:00\",\"2026-12-01T15:00\",\"2026-12-01T16:00\",\"2026-12-01T17:00\",\"2026-12-01T18:00\",\"2026-12-01T19:00\",\"2026-12-01T20:00\",\"2026-12-01T21:00\",\"2026-12-01T22:00\",\"2026-12-01T23:00\"],\"soil_moisture_0_to_1cm\":[0.091,0.091,0.085,0.085,0.086,0.086,0.087,0.090,0.094,0.105,0.105,0.101,0.100,0.098,0.097,0.096,0.096,0.096,0.097,0.097,0.098,0.099,0.099,0.100,0.101,0.101,0.102,0.102,0.103,0.103,0.104,0.104,0.105,0.104,0.102,0.100,0.098,0.096,0.094,0.093,0.093,0.093,0.093,0.093,0.093,0.093,0.093,0.093,0.093,0.093,0.093,0.093,0.093,0.093,0.093,0.094,0.094,0.093,0.092,0.090,0.088,0.087,0.085,0.085,0.084,0.085,0.085,0.086,0.086,0.087,0.087,0.087,0.088,0.088,0.088,0.089,0.089,0.090,0.090,0.090,0.091,0.090,0.089,0.088,0.086,0.085,0.084,0.084,0.084,0.084,0.085,0.086,0.086,0.087,0.087,0.088,0.089,0.089,0.090,0.091,0.091,0.092,0.093,0.093,0.093,0.093,0.092,0.091,0.090,0.090,0.089,0.089,0.089,0.089,0.090,0.090,0.091,0.092,0.092,0.093,0.093,0.094,0.094,0.094,0.095,0.095,0.095,0.096,0.096,0.095,0.094,0.093,0.090,0.087,0.085,0.083,0.082,0.082,0.080,0.078,0.085,0.106,0.136,0.168,0.205,0.245,0.270,0.270,0.257,0.244,0.239,0.234,0.229,0.221,0.213,0.204,0.195,0.185,0.178,0.173,0.171,0.170,0.171,0.174,0.181,0.190,0.203,0.223]},\"daily_units\":{\"time\":\"iso8601\",\"temperature_2m_max\":\"°C\",\"temperature_2m_min\":\"°C\",\"precipitation_sum\":\"mm\",\"precipitation_probability_max\":\"%\",\"wind_speed_10m_max\":\"km/h\",\"et0_fao_evapotranspiration\":\"mm\"},\"daily\":{\"time\":[\"2026-11-25\",\"2026-11-26\",\"2026-11-27\",\"2026-11-28\",\"2026-11-29\",\"2026-11-30\",\"2026-12-01\"],\"temperature_2m_max\":[19.1,22.4,24.6,24.8,20.1,23.1,18.0],\"temperature_2m_min\":[11.4,10.5,14.3,12.8,11.7,10.5,13.2],\"precipitation_sum\":[0.20,0.00,0.00,0.00,0.00,0.90,2.10],\"precipitation_probability_max\":[8,0,0,0,13,31,75],\"wind_speed_10m_max\":[16.5,13.0,10.1,7.7,18.9,15.9,19.9],\"et0_fao_evapotranspiration\":[1.85,2.92,3.10,2.26,2.03,3.09,2.52]}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. QuickChart",
+      "description": "Uses QuickChart to render charts in three ways: send the chart configuration in a `GET` query string, include it in a `POST` request body, or `POST` it to create a stored chart",
+      "item": [
+        {
+          "name": "Chart as PNG (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://quickchart.io/chart?c=%7Btype%3A%27bar%27%2Cdata%3A%7Blabels%3A%5B%27Thu%27%2C%27Fri%27%2C%27Sat%27%5D%2Cdatasets%3A%5B%7Blabel%3A%27Harvest%20score%27%2Cdata%3A%5B85%2C40%2C90%5D%7D%5D%7D%7D&format=png"
+            },
+            "description": "`GET /chart` sends the Chart.js configuration in the URL-encoded `c` query parameter. Set `format=png` to return an image. Since the request is stateless, it can be cached, though the URL length limits how much chart data it can carry"
+          },
+          "response": [
+            {
+              "name": "Example: 200 OK, PNG (binary, real API response)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://quickchart.io/chart?c=%7Btype%3A%27bar%27%2Cdata%3A%7Blabels%3A%5B%27Thu%27%2C%27Fri%27%2C%27Sat%27%5D%2Cdatasets%3A%5B%7Blabel%3A%27Harvest%20score%27%2Cdata%3A%5B85%2C40%2C90%5D%7D%5D%7D%7D&format=png"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "raw",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 19:13:31 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "image/png"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "20071"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "CF-Ray",
+                  "value": "a602f89918e0afa7-ZDM"
+                },
+                {
+                  "key": "CF-Cache-Status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "private"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4e67-pXEB56AMrpkVYINn+8ks9/IaG6g\""
+                },
+                {
+                  "key": "Expires",
+                  "value": "Wed, 25 Nov 2026 19:13:31 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "Set-Cookie",
+                  "value": "GAESA=CrIBMDBlOGE0MDhiZGYwMzBlODZmNjM2MmU0NmE4NzBmN2I0Zjk4NTk0YWU4N2UzZTA3NGY0YmUyMzZhYmVhODU1MzJjNzAwNWU3MmQ1YjhlYWExNjJjOGQ3NDY4MDRlYTg4ZDIxNmQwYTVjNTY3ZGMzNzVkYmY0NDY2ZTA3YjI3M2FjMjVkOGRlMWFkZWFmOTEzZjUzNDc4N2M0OTNiMGIyYmUzOGFhYjViOTdkMTRlNjBhZhCvuoKhoTQ; expires=Fri, 25-Dec-2026 19:13:31 GMT; path=/"
+                },
+                {
+                  "key": "access-control-allow-headers",
+                  "value": "*"
+                },
+                {
+                  "key": "access-control-allow-methods",
+                  "value": "GET, POST"
+                },
+                {
+                  "key": "access-control-expose-headers",
+                  "value": "X-quickchart-error, X-quickchart-verified-key, X-Recommend-Ttl-Sec"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Vary",
+                  "value": "accept-encoding"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=cmsHMf%2FlcK8sTY%2Fw4sQNIwdZTzI3hkK38doKmfLdLtUw3O9b2nE3nOeKhObmKzOQrIdGPDN7OopG0QRVqxTy33MN38vGJO3fS7XXYMaQXWP%2FuoC5DCgmhhPY%2FrM0Mp0%3D\"}]}"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                }
+              ],
+              "cookie": [],
+              "body": "(binary PNG image)"
+            }
+          ]
+        },
+        {
+          "name": "Chart as SVG (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://quickchart.io/chart?c=%7Btype%3A%27bar%27%2Cdata%3A%7Blabels%3A%5B%27Thu%27%2C%27Fri%27%2C%27Sat%27%5D%2Cdatasets%3A%5B%7Blabel%3A%27Harvest%20score%27%2Cdata%3A%5B85%2C40%2C90%5D%7D%5D%7D%7D&format=svg"
+            },
+            "description": "Uses the same `GET /chart` request and chart definition, with `format=svg` to return a vector image that scales cleanly at any size"
+          },
+          "response": [
+            {
+              "name": "Example: 200 OK, SVG (real API response, truncated)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://quickchart.io/chart?c=%7Btype%3A%27bar%27%2Cdata%3A%7Blabels%3A%5B%27Thu%27%2C%27Fri%27%2C%27Sat%27%5D%2Cdatasets%3A%5B%7Blabel%3A%27Harvest%20score%27%2Cdata%3A%5B85%2C40%2C90%5D%7D%5D%7D%7D&format=svg"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "xml",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 19:13:31 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "image/svg+xml"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "48077"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "CF-Ray",
+                  "value": "a602f89d4be8ca49-ZDM"
+                },
+                {
+                  "key": "CF-Cache-Status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "private"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"bbcd-VEzL7rZ1vB7HoP+F5M2+NC26Rj0\""
+                },
+                {
+                  "key": "Expires",
+                  "value": "Wed, 25 Nov 2026 19:13:31 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "Set-Cookie",
+                  "value": "GAESA=CrIBMDBlOGE0MDhiZGE2YzEzNTA2YWYyY2VlODI0ZTEyMTY1YWI2OWI5ZTVjZmRhNGQzNzFmZmU4ZWEwMzAxOTE0YzY0NDUxNDhlMTEwZTY5N2ZmNWZkODcyZTdmMGNiNjJmMmMzNTZjNDM5ZTcxYzVhNjI4YTNkNmQ3NjUwNTY0NThjNGU1Y2M4YTM1OGI5OGM1MDM3M2Y3MDM1YWRmYTdiNGJhNGQxNmY5NGIzZmFkZDI2MRDBvYKhoTQ; expires=Fri, 25-Dec-2026 19:13:31 GMT; path=/"
+                },
+                {
+                  "key": "access-control-allow-headers",
+                  "value": "*"
+                },
+                {
+                  "key": "access-control-allow-methods",
+                  "value": "GET, POST"
+                },
+                {
+                  "key": "access-control-expose-headers",
+                  "value": "X-quickchart-error, X-quickchart-verified-key, X-Recommend-Ttl-Sec"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                },
+                {
+                  "key": "content-security-policy",
+                  "value": "script-src 'none'"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Vary",
+                  "value": "accept-encoding"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=2BodwTiDMUMNzRytzlI%2B8mEQuCLiMfPbae5lkyruWKpC8TXlFUSzbfM262VyX48IwieYt3fc75yjdlhEYZ4TuHsJ4DTVuETXXnkFOwiHQksbZvB1oDyR3cEN9R0Qaug%3D\"}]}"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                }
+              ],
+              "cookie": [],
+              "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"1000pt\" height=\"600pt\" viewBox=\"0 0 1000 600\" version=\"1.1\">\n<defs>\n<clipPath id=\"ofiKEfrsIL__clip1\">\n  <path d=\"M 101 90 L 327 90 L 327 539.679688 L 101 539.679688 Z M 101 90 \"/>\n</clipPath>\n<clipPath id=\"ofiKEfrsIL__clip2\">\n  <path d=\"M 413 328 L 639 328 L 639 539.679688 L 413 539.679688 Z M 413 328 \"/>\n</clipPath>\n<clipPath id=\"ofiKEfrsIL__clip3\">\n  <path d=\"M 725 64 L 951 64 L 951 539.679688 L 725 539.679688 Z M 725 64 \"/>\n</clipPath>\n</defs>\n<g id=\"surface351063\">\n<path style=\" stroke:none;fill-rule:nonzero;fill:rgb(30.588235%,47.45098%,65.490196%);fill-opacity:1;\" d=\"M 379.976562 20 L 459.976562 20 L 459.976562 44 L 379.976562 44 Z M 379.976562 20 \"/>\n<path style=\" stroke:none;fill-rule:nonzero;fill:rgb(40%,40%,40%);fill-opacity:1;\" d=\"M 485.117188 40.320312 L 485.117188 32.664062 L 476.179688 32.664062 L 476.179688 40.320312 L 473.945312 40.320312 L 473.945312 23.804688 L 476.179688 23.804688 L 476.179688 30.789062 L 485.117188 30.789062 L 485.117188 23.804688 L 487.351562 23.804688 L 487.351562 40.320312 Z M 494.167969 40.554688 C 492.886719 40.554688 491.921875 40.222656 491.277344 39.554688 C 490.640625 38.878906 490.324219 37.953125 490.324219 36.773438 C 490.324219 35.460938 490.753906 34.457031 491.621094 33.757812 C 492.484375 33.050781 493.878906 32.675781 495.808594 32.632812 L 498.652344 32.585938 L 498.652344 31.898438 C 498.652344 30.867188 498.433594 30.128906 497.996094 29.679688 C 497.558594 29.234375 496.871094 29.007812 495.933594 29.007812 C 494.984375 29.007812 494.296875 29.171875 493.871094 29.492188 C 493.441406 29.816406 493.183594 30.328125 493.089844 31.023438 L 490.886719 30.820312 C 491.25 28.539062 492.949219 27.398438 495.980469 27.398438 C 497.574219 27.398438 498.769531 27.769531 499.574219 28.507812 C 500.375 29.238281 500.777344 30.289062 500.777344 31.664062 L 500.777344 37.132812 C 500.777344 37.757812 500.859375 38.234375 501.027344 38.554688 C 501.191406 38.867188 501.503906 39.023438 501.964844 39.023438 C 502.171875 39.023438 502.402344 38.992188 502.652344 38.929688 L 502.652344 40.242188 C 502.121094 40.375 501.578125 40.445312 501.027344 40.445312 C 500.246094 40.445312 499.675781 40.242188 499.324219 39.835938 C 498.96875 39.421875 498.765625 38.773438 498.714844 37.898438 L 498.652344 37.898438 C 498.109375 38.867188 497.480469 39.554688 496.761719 39.960938 C 496.050781 40.355469 495.1875 40.554688 494.167969 40.554688 Z M 494.636719 38.976562 C 495.417969 38.976562 496.105469 38.800781 496.699219 38.445312 C 497.300781 38.09375 497.777344 37.609375 498.121094 36.992188 C 498.472656 36.378906 498.652344 35.75 498.652344 35.101562 L 498.652344 34.054688 L 496.339844 34.101562 C 495.347656 34.125 494.597656 34.226562 494.089844 34.414062 C 493.578125 34.601562 493.183594 34.894531 492.902344 35.289062 C 492.628906 35.675781 492.496094 36.1875 492.496094 36.820312 C 492.496094 37.507812 492.675781 38.039062 493.042969 38.414062 C 493.417969 38.789062 493.949219 38.976562 494.636719 38.976562 Z M 504.328125 40.320312 L 504.328125 30.585938 C 504.328125 29.703125 504.300781 28.71875 504.25 27.632812 L 506.25 27.632812 C 506.3125 29.070312 506.34375 29.9375 506.34375 30.226562 L 506.390625 30.226562 C 506.722656 29.144531 507.109375 28.40625 507.546875 28.007812 C 507.984375 27.601562 508.597656 27.398438 509.390625 27.398438 C 509.671875 27.398438 509.957031 27.441406 510.25 27.523438 L 510.25 29.460938 C 509.96875 29.378906 509.59375 29.335938 509.125 29.335938 C 508.25 29.335938 507.582031 29.71875 507.125 30.476562 C 506.664062 31.226562 506.4375 32.304688 506.4375 33.710938 L 506.4375 40.320312 Z M 517.835938 40.320312 L 515.335938 40.320312 L 510.726562 27.632812 L 512.976562 27.632812 L 515.773438 35.882812 C 515.875 36.195312 516.148438 37.125 516.585938 38.664062 L 516.992188 37.289062 L 517.445312 35.914062 L 520.335938 27.632812 L 522.570312 27.632812 Z M 525.882812 34.429688 C 525.882812 35.878906 526.183594 37 526.789062 37.789062 C 527.390625 38.582031 528.273438 38.976562 529.429688 38.976562 C 530.335938 38.976562 531.0625 38.796875 531.617188 38.429688 C 532.167969 38.054688 532.542969 37.585938 532.742188 37.023438 L 534.585938 37.554688 C 533.835938 39.554688 532.117188 40.554688 529.429688 40.554688 C 527.554688 40.554688 526.121094 40 525.132812 38.882812 C 524.152344 37.757812 523.664062 36.097656 523.664062 33.898438 C 523.664062 31.804688 524.152344 30.203125 525.132812 29.085938 C 526.121094 27.960938 527.523438 27.398438 529.335938 27.398438 C 533.0625 27.398438 534.929688 29.648438 534.929688 34.148438 L 534.929688 34.429688 Z M 532.757812 32.804688 C 532.632812 31.472656 532.289062 30.5 531.726562 29.882812 C 531.164062 29.269531 530.355469 28.960938 529.304688 28.960938 C 528.28125 28.960938 527.46875 29.304688 526.867188 29.992188 C 526.273438 30.671875 525.953125 31.609375 525.914062 32.804688 Z M 547.136719 36.820312 C 547.136719 38.007812 546.683594 38.929688 545.777344 39.585938 C 544.871094 40.234375 543.605469 40.554688 541.980469 40.554688 C 540.40625 40.554688 539.191406 40.296875 538.339844 39.773438 C 537.484375 39.253906 536.925781 38.441406 536.667969 37.335938 L 538.527344 36.976562 C 538.703125 37.65625 539.074219 38.15625 539.636719 38.476562 C 540.199219 38.789062 540.980469 38.945312 541.980469 38.945312 C 543.050781 38.945312 543.832031 38.785156 544.324219 38.460938 C 544.824219 38.128906 545.074219 37.632812 545.074219 36.976562 C 545.074219 36.476562 544.902344 36.070312 544.558594 35.757812 C 544.214844 35.445312 543.660156 35.191406 542.902344 34.992188 L 541.386719 34.585938 C 540.175781 34.273438 539.316406 33.96875 538.808594 33.664062 C 538.296875 33.363281 537.894531 33 537.605469 32.570312 C 537.3125 32.144531 537.167969 31.617188 537.167969 30.992188 C 537.167969 29.835938 537.578125 28.957031 538.402344 28.351562 C 539.222656 27.75 540.425781 27.445312 542.011719 27.445312 C 543.40625 27.445312 544.515625 27.691406 545.339844 28.179688 C 546.160156 28.671875 546.683594 29.457031 546.902344 30.539062 L 545.011719 30.773438 C 544.894531 30.210938 544.578125 29.785156 544.058594 29.492188 C 543.546875 29.191406 542.863281 29.039062 542.011719 29.039062 C 541.050781 29.039062 540.34375 29.1875 539.886719 29.476562 C 539.4375 29.757812 539.214844 30.191406 539.214844 30.773438 C 539.214844 31.140625 539.308594 31.441406 539.496094 31.679688 C 539.683594 31.910156 539.957031 32.109375 540.324219 32.273438 C 540.699219 32.429688 541.472656 32.65625 542.652344 32.945312 C 543.765625 33.226562 544.566406 33.488281 545.058594 33.726562 C 545.558594 33.96875 545.949219 34.234375 546.230469 34.523438 C 546.519531 34.804688 546.746094 35.140625 546.902344 35.523438 C 547.058594 35.898438 547.136719 36.332031 547.136719 36.820312 Z M 554.496094 40.226562 C 553.796875 40.414062 553.082031 40.507812 552.355469 40.507812 C 550.667969 40.507812 549.824219 39.550781 549.824219 37.632812 L 549.824219 29.179688 L 548.355469 29.179688 L 548.355469 27.632812 L 549.902344 27.632812 L 550.527344 24.804688 L 551.933594 24.804688 L 551.933594 27.632812 L 554.277344 27.632812 L 554.277344 29.179688 L 551.933594 29.179688 L 551.933594 37.179688 C 551.933594 37.785156 552.03125 38.210938 552.230469 38.460938 C 552.425781 38.710938 552.777344 38.835938 553.277344 38.835938 C 553.558594 38.835938 553.964844 38.78125 554.496094 38.664062 Z M 572.472656 36.820312 C 572.472656 38.007812 572.019531 38.929688 571.113281 39.585938 C 570.207031 40.234375 568.941406 40.554688 567.316406 40.554688 C 565.742188 40.554688 564.527344 40.296875 563.675781 39.773438 C 562.820312 39.253906 562.261719 38.441406 562.003906 37.335938 L 563.863281 36.976562 C 564.039062 37.65625 564.410156 38.15625 564.972656 38.476562 C 565.535156 38.789062 566.316406 38.945312 567.316406 38.945312 C 568.386719 38.945312 569.167969 38.785156 569.660156 38.460938 C 570.160156 38.128906 570.410156 37.632812 570.410156 36.976562 C 570.410156 36.476562 570.238281 36.070312 569.894531 35.757812 C 569.550781 35.445312 568.996094 35.191406 568.238281 34.992188 L 566.722656 34.585938 C 565.511719 34.273438 564.652344 33.96875 564.144531 33.664062 C 563.632812 33.363281 563.230469 33 562.941406 32.570312 C 562.648438 32.144531 562.503906 31.617188 562.503906 30.992188 C 562.503906 29.835938 562.914062 28.957031 563.738281 28.351562 C 564.558594 27.75 565.761719 27.445312 567.347656 27.445312 C 568.742188 27.445312 569.851562 27.691406 570.675781 28.179688 C 571.496094 28.671875 572.019531 29.457031 572.238281 30.539062 L 570.347656 30.773438 C 570.230469 30.210938 569.914062 29.785156 569.394531 29.492188 C 568.882812 29.191406 568.199219 29.039062 567.347656 29.039062 C 566.386719 29.039062 565.679688 29.1875 565.222656 29.476562 C 564.773438 29.757812 564.550781 30.191406 564.550781 30.773438 C 564.550781 31.140625 564.644531 31.441406 564.832031 31.679688 C 565.019531 31.910156 565.292969 32.109375 565.660156 32.273438 C 566.035156 32.429688 566.808594 32.65625 567.988281 32.945312 C 569.101562 33.226562 569.902344 33.488281 570.394531 33.726562 C 570.894531 33.96875 571.285156 34.234375 571.566406 34.523438 C 571.855469 34.804688 572.082031 35.140625 572.238281 35.523438 C 572.394531 35.898438 572.472656 36.332031 572.472656 36.820312 Z M 576.550781 33.914062 C 576.550781 35.601562 576.816406 36.851562 577.347656 37.664062 C 577.878906 38.476562 578.679688 38.882812 579.753906 38.882812 C 580.503906 38.882812 581.128906 38.679688 581.628906 38.273438 C 582.136719 37.867188 582.449219 37.242188 582.566406 36.398438 L 584.707031 36.539062 C 584.539062 37.757812 584.019531 38.734375 583.144531 39.460938 C 582.269531 40.191406 581.160156 40.554688 579.816406 40.554688 C 578.042969 40.554688 576.691406 40 575.753906 38.882812 C 574.816406 37.757812 574.347656 36.117188 574.347656 33.960938 C 574.347656 31.835938 574.816406 30.210938 575.753906 29.085938 C 576.691406 27.960938 578.035156 27.398438 579.785156 27.398438 C 581.085938 27.398438 582.164062 27.738281 583.019531 28.414062 C 583.871094 29.082031 584.410156 30.007812 584.628906 31.195312 L 582.457031 31.351562 C 582.351562 30.65625 582.074219 30.097656 581.628906 29.679688 C 581.179688 29.265625 580.550781 29.054688 579.738281 29.054688 C 578.613281 29.054688 577.800781 29.429688 577.300781 30.179688 C 576.800781 30.921875 576.550781 32.164062 576.550781 33.914062 Z M 597.675781 33.960938 C 597.675781 36.179688 597.183594 37.835938 596.207031 38.929688 C 595.226562 40.015625 593.808594 40.554688 591.957031 40.554688 C 590.101562 40.554688 588.699219 39.992188 587.753906 38.867188 C 586.816406 37.734375 586.347656 36.097656 586.347656 33.960938 C 586.347656 29.585938 588.238281 27.398438 592.019531 27.398438 C 593.957031 27.398438 595.382812 27.9375 596.300781 29.007812 C 597.214844 30.070312 597.675781 31.722656 597.675781 33.960938 Z M 595.457031 33.960938 C 595.457031 32.210938 595.195312 30.941406 594.675781 30.148438 C 594.152344 29.359375 593.285156 28.960938 592.066406 28.960938 C 590.824219 28.960938 589.929688 29.367188 589.378906 30.179688 C 588.824219 30.984375 588.550781 32.242188 588.550781 33.960938 C 588.550781 35.640625 588.820312 36.898438 589.363281 37.742188 C 589.914062 38.578125 590.769531 38.992188 591.925781 38.992188 C 593.195312 38.992188 594.101562 38.585938 594.644531 37.773438 C 595.183594 36.960938 595.457031 35.691406 595.457031 33.960938 Z M 600.351562 40.320312 L 600.351562 30.585938 C 600.351562 29.703125 600.324219 28.71875 600.273438 27.632812 L 602.273438 27.632812 C 602.335938 29.070312 602.367188 29.9375 602.367188 30.226562 L 602.414062 30.226562 C 602.746094 29.144531 603.132812 28.40625 603.570312 28.007812 C 604.007812 27.601562 604.621094 27.398438 605.414062 27.398438 C 605.695312 27.398438 605.980469 27.441406 606.273438 27.523438 L 606.273438 29.460938 C 605.992188 29.378906 605.617188 29.335938 605.148438 29.335938 C 604.273438 29.335938 603.605469 29.71875 603.148438 30.476562 C 602.6875 31.226562 602.460938 32.304688 602.460938 33.710938 L 602.460938 40.320312 Z M 609.90625 34.429688 C 609.90625 35.878906 610.207031 37 610.8125 37.789062 C 611.414062 38.582031 612.296875 38.976562 613.453125 38.976562 C 614.359375 38.976562 615.085938 38.796875 615.640625 38.429688 C 616.191406 38.054688 616.566406 37.585938 616.765625 37.023438 L 618.609375 37.554688 C 617.859375 39.554688 616.140625 40.554688 613.453125 40.554688 C 611.578125 40.554688 610.144531 40 609.15625 38.882812 C 608.175781 37.757812 607.6875 36.097656 607.6875 33.898438 C 607.6875 31.804688 608.175781 30.203125 609.15625 29.085938 C 610.144531 27.960938 611.546875 27.398438 613.359375 27.398438 C 617.085938 27.398438 618.953125 29.648438 618.953125 34.148438 L 618.953125 34.429688 Z M 616.78125 32.804688 C 616.65625 31.472656 616.3125 30.5 615.75 29.882812 C 615.1875 29.269531 614.378906 28.960938 613.328125 28.960938 C 612.304688 28.960938 611.492188 29.304688 610.890625 29.992188 C 610.296875 30.671875 609.976562 31.609375 609.9375 32.804688 Z M 471.976562 18.59375 \"/>\n<path style=\"fill:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:0.247059;stroke-miterlimit:10;\" d=\"M 29 270.5 L 29 279.839844 M 29 32 L 29 269.5 \" transform=\"matrix(2,0,0,2,0,0)\"/>\n<path style=\"fill:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:0.0980392;stroke-miterlimit:10;\" d=\"M 185 270.5 L 185 279.839844 M 185 32 L 185 269.5 \" transform=\"matrix(2,0,0,2,0,0)\"/>\n<path style=\"fill:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:0.0980392;stroke-miterlimit:10;\" d=\"M 341 270.5 L 341 279.839844 M 341 32 L 341 269.5 \" transform=\"matrix(2,0,0,2,0,0)\"/>\n<path style=\"fill:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:0.0980392;stroke-miterlimit:10;\" d=\"M 497 270.5 L 497 279.839844 M 497 32 L 497 269.5 \" transform=\"matrix(2,0,0,2,0,0)\"/>\n<path style=\"fill:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:0.0980392;stroke-miterlimit:10;\" d=\"M 28.5 270 L 497.5 270 \" transform=\"matrix(2,0,0,2,0,0)\"/>\n<path style=\" stroke:none;fill-rule:nonzero;fill:rgb(40%,40%,40%);fill-opacity:1;\" d=\"M 202.617188 567.710938 L 202.617188 582.398438 L 200.398438 582.398438 L 200.398438 567.710938 L 194.726562 567.710938 L 194.726562 565.882812 L 208.289062 565.882812 L 208.289062 567.710938 Z M 212.558594 571.882812 C 213.003906 571.0625 213.546875 570.457031 214.183594 570.070312 C 214.828125 569.675781 215.636719 569.476562 216.605469 569.476562 C 217.980469 569.476562 218.996094 569.820312 219.652344 570.507812 C 220.308594 571.195312 220.636719 572.34375 220.636719 573.945312 L 220.636719 582.398438 L 218.511719 582.398438 L 218.511719 574.351562 C 218.511719 573.46875 218.425781 572.8125 218.261719 572.382812 C 218.09375 571.945312 217.824219 571.628906 217.449219 571.429688 C 217.074219 571.222656 216.558594 571.117188 215.902344 571.117188 C 214.902344 571.117188 214.105469 571.460938 213.511719 572.148438 C 212.917969 572.835938 212.621094 573.757812 212.621094 574.914062 L 212.621094 582.398438 L 210.511719 582.398438 L 210.511719 565.007812 L 212.621094 565.007812 L 212.621094 569.523438 C 212.621094 570.003906 212.605469 570.5 212.574219 571.007812 C 212.542969 571.519531 212.527344 571.8125 212.527344 571.882812 Z M 225.875 569.710938 L 225.875 577.757812 C 225.875 578.59375 225.953125 579.242188 226.109375 579.710938 C 226.273438 580.171875 226.535156 580.503906 226.890625 580.710938 C 227.253906 580.910156 227.785156 581.007812 228.484375 581.007812 C 229.492188 581.007812 230.289062 580.660156 230.875 579.960938 C 231.46875 579.265625 231.765625 578.300781 231.765625 577.070312 L 231.765625 569.710938 L 233.875 569.710938 L 233.875 579.695312 C 233.875 581.164062 233.894531 582.066406 233.9375 582.398438 L 231.953125 582.398438 C 231.941406 582.359375 231.929688 582.253906 231.921875 582.085938 C 231.921875 581.910156 231.910156 581.710938 231.890625 581.492188 C 231.878906 581.265625 231.867188 580.84375 231.859375 580.226562 L 231.828125 580.226562 C 231.335938 581.101562 230.773438 581.722656 230.140625 582.085938 C 229.503906 582.449219 228.710938 582.632812 227.765625 582.632812 C 226.378906 582.632812 225.363281 582.289062 224.71875 581.601562 C 224.070312 580.90625 223.75 579.757812 223.75 578.164062 L 223.75 569.710938 Z M 194.179688 560.671875 \"/>\n<path style=\" stroke:none;fill-rule:nonzero;fill:rgb(40%,40%,40%);fill-opacity:1;\" d=\"M 516.3125 567.710938 L 516.3125 573.851562 L 525.53125 573.851562 L 525.53125 575.710938 L 516.3125 575.710938 L 516.3125 582.398438 L 514.078125 582.398438 L 514.078125 565.882812 L 525.8125 565.882812 L 525.8125 567.710938 Z M 528.441406 582.398438 L 528.441406 572.664062 C 528.441406 571.78125 528.414062 570.796875 528.363281 569.710938 L 530.363281 569.710938 C 530.425781 571.148438 530.457031 572.015625 530.457031 572.304688 L 530.503906 572.304688 C 530.835938 571.222656 531.222656 570.484375 531.660156 570.085938 C 532.097656 569.679688 532.710938 569.476562 533.503906 569.476562 C 533.785156 569.476562 534.070312 569.519531 534.363281 569.601562 L 534.363281 571.539062 C 534.082031 571.457031 533.707031 571.414062 533.238281 571.414062 C 532.363281 571.414062 531.695312 571.796875 531.238281 572.554688 C 530.777344 573.304688 530.550781 574.382812 530.550781 575.789062 L 530.550781 582.398438 Z M 536.371094 582.398438 L 536.371094 569.710938 L 538.480469 569.710938 L 538.480469 582.398438 Z M 536.371094 567.023438 L 536.371094 565.007812 L 538.480469 565.007812 L 538.480469 567.023438 Z M 512.109375 560.671875 \"/>\n<path style=\" stroke:none;fill-rule:nonzero;fill:rgb(40%,40%,40%);fill-opacity:1;\" d=\"M 834.941406 577.835938 C 834.941406 579.359375 834.339844 580.539062 833.144531 581.382812 C 831.957031 582.21875 830.285156 582.632812 828.128906 582.632812 C 824.097656 582.632812 821.761719 581.234375 821.128906 578.429688 L 823.300781 578.007812 C 823.550781 579 824.082031 579.726562 824.894531 580.195312 C 825.707031 580.65625 826.808594 580.882812 828.207031 580.882812 C 829.652344 580.882812 830.769531 580.640625 831.550781 580.148438 C 832.332031 579.648438 832.722656 578.921875 832.722656 577.960938 C 832.722656 577.421875 832.597656 576.984375 832.347656 576.648438 C 832.105469 576.304688 831.761719 576.023438 831.316406 575.804688 C 830.878906 575.585938 830.347656 575.40625 829.722656 575.257812 C 829.105469 575.113281 828.425781 574.953125 827.675781 574.773438 C 826.371094 574.492188 825.382812 574.207031 824.707031 573.914062 C 824.027344 573.625 823.492188 573.300781 823.097656 572.945312 C 822.710938 572.59375 822.414062 572.175781 822.207031 571.695312 C 821.996094 571.21875 821.894531 570.671875 821.894531 570.054688 C 821.894531 568.640625 822.433594 567.550781 823.519531 566.789062 C 824.601562 566.019531 826.152344 565.632812 828.175781 565.632812 C 830.050781 565.632812 831.480469 565.925781 832.472656 566.507812 C 833.460938 567.082031 834.152344 568.054688 834.550781 569.429688 L 832.347656 569.820312 C 832.105469 568.945312 831.648438 568.3125 830.972656 567.914062 C 830.292969 567.519531 829.351562 567.320312 828.144531 567.320312 C 826.820312 567.320312 825.808594 567.539062 825.113281 567.976562 C 824.425781 568.414062 824.082031 569.070312 824.082031 569.945312 C 824.082031 570.445312 824.214844 570.863281 824.488281 571.195312 C 824.757812 571.53125 825.144531 571.8125 825.644531 572.039062 C 826.152344 572.269531 827.167969 572.554688 828.691406 572.898438 C 829.191406 573.015625 829.691406 573.132812 830.191406 573.257812 C 830.699219 573.375 831.183594 573.515625 831.644531 573.679688 C 832.113281 573.847656 832.542969 574.046875 832.941406 574.273438 C 833.347656 574.503906 833.695312 574.785156 833.988281 575.1171\n... [truncated for demo: original body was 48077 characters]"
+            }
+          ]
+        },
+        {
+          "name": "Chart as SVG (POST body)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://quickchart.io/chart"
+            },
+            "description": "POST /chart: the chart definition is sent as a JSON representation in the request body instead of the URL, which avoids URL length limits. The format and size are JSON fields. The response is the SVG image.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"format\":\"svg\",\"width\":600,\"height\":300,\"backgroundColor\":\"white\",\"chart\":{\"type\":\"bar\",\"data\":{\"labels\":[\"Thu\",\"Fri\",\"Sat\"],\"datasets\":[{\"label\":\"Harvest score\",\"data\":[85,40,90]}]}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example: 200 OK, SVG (real API response, truncated)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "https://quickchart.io/chart"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"format\":\"svg\",\"width\":600,\"height\":300,\"backgroundColor\":\"white\",\"chart\":{\"type\":\"bar\",\"data\":{\"labels\":[\"Thu\",\"Fri\",\"Sat\"],\"datasets\":[{\"label\":\"Harvest score\",\"data\":[85,40,90]}]}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "xml",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 19:13:32 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "image/svg+xml"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "48273"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "CF-Ray",
+                  "value": "a602f8a05e7ab776-ZDM"
+                },
+                {
+                  "key": "CF-Cache-Status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "private"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"bc91-NIovb0OeiOeymUC+cIu3D1ikNcU\""
+                },
+                {
+                  "key": "Expires",
+                  "value": "Wed, 25 Nov 2026 19:13:32 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "Set-Cookie",
+                  "value": "GAESA=CrIBMDBlOGE0MDhiZDUwYzU0YzczMWZmYTA4ZWYwMThmZDkwNDA0MDM5NzRlZDYxODJkMmVkNzVlZDliNGIwOGI2NzMwYmEyZmQ4ZjVhNGFmYWYyNDczMWY0YmQyZjZmNmM2NzYxM2Q3Zjg1MTYxYTQ0MWJlMGFkMjM2NTg4N2ViMzMyNTBjNDAyNmM4MDBkNmQ2ZmNjMmUyYmJhNzdmOTIwODE3M2NkYmY1NTE2ZjdlODBkOBCpwYKhoTQ; expires=Fri, 25-Dec-2026 19:13:32 GMT; path=/"
+                },
+                {
+                  "key": "access-control-allow-headers",
+                  "value": "*"
+                },
+                {
+                  "key": "access-control-allow-methods",
+                  "value": "GET, POST"
+                },
+                {
+                  "key": "access-control-expose-headers",
+                  "value": "X-quickchart-error, X-quickchart-verified-key, X-Recommend-Ttl-Sec"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                },
+                {
+                  "key": "content-security-policy",
+                  "value": "script-src 'none'"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Vary",
+                  "value": "accept-encoding"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=M4%2FnHuVS3VBZw5%2BO5zq1hI6VBe31vfpCV6vtk1YBwdvFozDlcxfOzlWxKtsZU9BVc%2FU8fXP8Ku6HiDxL66Wbx%2BE9drrC6Dof%2BS9zwLvyNDsg9FD5yPFhMzhr9j%2FnSIM%3D\"}]}"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                }
+              ],
+              "cookie": [],
+              "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"1200pt\" height=\"600pt\" viewBox=\"0 0 1200 600\" version=\"1.1\">\n<defs>\n<clipPath id=\"inWR3DmVX6__clip1\">\n  <path d=\"M 111 90 L 384 90 L 384 539.679688 L 111 539.679688 Z M 111 90 \"/>\n</clipPath>\n<clipPath id=\"inWR3DmVX6__clip2\">\n  <path d=\"M 489 328 L 763 328 L 763 539.679688 L 489 539.679688 Z M 489 328 \"/>\n</clipPath>\n<clipPath id=\"inWR3DmVX6__clip3\">\n  <path d=\"M 868 64 L 1141 64 L 1141 539.679688 L 868 539.679688 Z M 868 64 \"/>\n</clipPath>\n</defs>\n<g id=\"surface348101\">\n<rect x=\"0\" y=\"0\" width=\"1200\" height=\"600\" style=\"fill:rgb(100%,100%,100%);fill-opacity:1;stroke:none;\"/>\n<path style=\" stroke:none;fill-rule:nonzero;fill:rgb(30.588235%,47.45098%,65.490196%);fill-opacity:1;\" d=\"M 479.976562 20 L 559.976562 20 L 559.976562 44 L 479.976562 44 Z M 479.976562 20 \"/>\n<path style=\" stroke:none;fill-rule:nonzero;fill:rgb(40%,40%,40%);fill-opacity:1;\" d=\"M 585.117188 40.320312 L 585.117188 32.664062 L 576.179688 32.664062 L 576.179688 40.320312 L 573.945312 40.320312 L 573.945312 23.804688 L 576.179688 23.804688 L 576.179688 30.789062 L 585.117188 30.789062 L 585.117188 23.804688 L 587.351562 23.804688 L 587.351562 40.320312 Z M 594.167969 40.554688 C 592.886719 40.554688 591.921875 40.222656 591.277344 39.554688 C 590.640625 38.878906 590.324219 37.953125 590.324219 36.773438 C 590.324219 35.460938 590.753906 34.457031 591.621094 33.757812 C 592.484375 33.050781 593.878906 32.675781 595.808594 32.632812 L 598.652344 32.585938 L 598.652344 31.898438 C 598.652344 30.867188 598.433594 30.128906 597.996094 29.679688 C 597.558594 29.234375 596.871094 29.007812 595.933594 29.007812 C 594.984375 29.007812 594.296875 29.171875 593.871094 29.492188 C 593.441406 29.816406 593.183594 30.328125 593.089844 31.023438 L 590.886719 30.820312 C 591.25 28.539062 592.949219 27.398438 595.980469 27.398438 C 597.574219 27.398438 598.769531 27.769531 599.574219 28.507812 C 600.375 29.238281 600.777344 30.289062 600.777344 31.664062 L 600.777344 37.132812 C 600.777344 37.757812 600.859375 38.234375 601.027344 38.554688 C 601.191406 38.867188 601.503906 39.023438 601.964844 39.023438 C 602.171875 39.023438 602.402344 38.992188 602.652344 38.929688 L 602.652344 40.242188 C 602.121094 40.375 601.578125 40.445312 601.027344 40.445312 C 600.246094 40.445312 599.675781 40.242188 599.324219 39.835938 C 598.96875 39.421875 598.765625 38.773438 598.714844 37.898438 L 598.652344 37.898438 C 598.109375 38.867188 597.480469 39.554688 596.761719 39.960938 C 596.050781 40.355469 595.1875 40.554688 594.167969 40.554688 Z M 594.636719 38.976562 C 595.417969 38.976562 596.105469 38.800781 596.699219 38.445312 C 597.300781 38.09375 597.777344 37.609375 598.121094 36.992188 C 598.472656 36.378906 598.652344 35.75 598.652344 35.101562 L 598.652344 34.054688 L 596.339844 34.101562 C 595.347656 34.125 594.597656 34.226562 594.089844 34.414062 C 593.578125 34.601562 593.183594 34.894531 592.902344 35.289062 C 592.628906 35.675781 592.496094 36.1875 592.496094 36.820312 C 592.496094 37.507812 592.675781 38.039062 593.042969 38.414062 C 593.417969 38.789062 593.949219 38.976562 594.636719 38.976562 Z M 604.328125 40.320312 L 604.328125 30.585938 C 604.328125 29.703125 604.300781 28.71875 604.25 27.632812 L 606.25 27.632812 C 606.3125 29.070312 606.34375 29.9375 606.34375 30.226562 L 606.390625 30.226562 C 606.722656 29.144531 607.109375 28.40625 607.546875 28.007812 C 607.984375 27.601562 608.597656 27.398438 609.390625 27.398438 C 609.671875 27.398438 609.957031 27.441406 610.25 27.523438 L 610.25 29.460938 C 609.96875 29.378906 609.59375 29.335938 609.125 29.335938 C 608.25 29.335938 607.582031 29.71875 607.125 30.476562 C 606.664062 31.226562 606.4375 32.304688 606.4375 33.710938 L 606.4375 40.320312 Z M 617.835938 40.320312 L 615.335938 40.320312 L 610.726562 27.632812 L 612.976562 27.632812 L 615.773438 35.882812 C 615.875 36.195312 616.148438 37.125 616.585938 38.664062 L 616.992188 37.289062 L 617.445312 35.914062 L 620.335938 27.632812 L 622.570312 27.632812 Z M 625.882812 34.429688 C 625.882812 35.878906 626.183594 37 626.789062 37.789062 C 627.390625 38.582031 628.273438 38.976562 629.429688 38.976562 C 630.335938 38.976562 631.0625 38.796875 631.617188 38.429688 C 632.167969 38.054688 632.542969 37.585938 632.742188 37.023438 L 634.585938 37.554688 C 633.835938 39.554688 632.117188 40.554688 629.429688 40.554688 C 627.554688 40.554688 626.121094 40 625.132812 38.882812 C 624.152344 37.757812 623.664062 36.097656 623.664062 33.898438 C 623.664062 31.804688 624.152344 30.203125 625.132812 29.085938 C 626.121094 27.960938 627.523438 27.398438 629.335938 27.398438 C 633.0625 27.398438 634.929688 29.648438 634.929688 34.148438 L 634.929688 34.429688 Z M 632.757812 32.804688 C 632.632812 31.472656 632.289062 30.5 631.726562 29.882812 C 631.164062 29.269531 630.355469 28.960938 629.304688 28.960938 C 628.28125 28.960938 627.46875 29.304688 626.867188 29.992188 C 626.273438 30.671875 625.953125 31.609375 625.914062 32.804688 Z M 647.136719 36.820312 C 647.136719 38.007812 646.683594 38.929688 645.777344 39.585938 C 644.871094 40.234375 643.605469 40.554688 641.980469 40.554688 C 640.40625 40.554688 639.191406 40.296875 638.339844 39.773438 C 637.484375 39.253906 636.925781 38.441406 636.667969 37.335938 L 638.527344 36.976562 C 638.703125 37.65625 639.074219 38.15625 639.636719 38.476562 C 640.199219 38.789062 640.980469 38.945312 641.980469 38.945312 C 643.050781 38.945312 643.832031 38.785156 644.324219 38.460938 C 644.824219 38.128906 645.074219 37.632812 645.074219 36.976562 C 645.074219 36.476562 644.902344 36.070312 644.558594 35.757812 C 644.214844 35.445312 643.660156 35.191406 642.902344 34.992188 L 641.386719 34.585938 C 640.175781 34.273438 639.316406 33.96875 638.808594 33.664062 C 638.296875 33.363281 637.894531 33 637.605469 32.570312 C 637.3125 32.144531 637.167969 31.617188 637.167969 30.992188 C 637.167969 29.835938 637.578125 28.957031 638.402344 28.351562 C 639.222656 27.75 640.425781 27.445312 642.011719 27.445312 C 643.40625 27.445312 644.515625 27.691406 645.339844 28.179688 C 646.160156 28.671875 646.683594 29.457031 646.902344 30.539062 L 645.011719 30.773438 C 644.894531 30.210938 644.578125 29.785156 644.058594 29.492188 C 643.546875 29.191406 642.863281 29.039062 642.011719 29.039062 C 641.050781 29.039062 640.34375 29.1875 639.886719 29.476562 C 639.4375 29.757812 639.214844 30.191406 639.214844 30.773438 C 639.214844 31.140625 639.308594 31.441406 639.496094 31.679688 C 639.683594 31.910156 639.957031 32.109375 640.324219 32.273438 C 640.699219 32.429688 641.472656 32.65625 642.652344 32.945312 C 643.765625 33.226562 644.566406 33.488281 645.058594 33.726562 C 645.558594 33.96875 645.949219 34.234375 646.230469 34.523438 C 646.519531 34.804688 646.746094 35.140625 646.902344 35.523438 C 647.058594 35.898438 647.136719 36.332031 647.136719 36.820312 Z M 654.496094 40.226562 C 653.796875 40.414062 653.082031 40.507812 652.355469 40.507812 C 650.667969 40.507812 649.824219 39.550781 649.824219 37.632812 L 649.824219 29.179688 L 648.355469 29.179688 L 648.355469 27.632812 L 649.902344 27.632812 L 650.527344 24.804688 L 651.933594 24.804688 L 651.933594 27.632812 L 654.277344 27.632812 L 654.277344 29.179688 L 651.933594 29.179688 L 651.933594 37.179688 C 651.933594 37.785156 652.03125 38.210938 652.230469 38.460938 C 652.425781 38.710938 652.777344 38.835938 653.277344 38.835938 C 653.558594 38.835938 653.964844 38.78125 654.496094 38.664062 Z M 672.472656 36.820312 C 672.472656 38.007812 672.019531 38.929688 671.113281 39.585938 C 670.207031 40.234375 668.941406 40.554688 667.316406 40.554688 C 665.742188 40.554688 664.527344 40.296875 663.675781 39.773438 C 662.820312 39.253906 662.261719 38.441406 662.003906 37.335938 L 663.863281 36.976562 C 664.039062 37.65625 664.410156 38.15625 664.972656 38.476562 C 665.535156 38.789062 666.316406 38.945312 667.316406 38.945312 C 668.386719 38.945312 669.167969 38.785156 669.660156 38.460938 C 670.160156 38.128906 670.410156 37.632812 670.410156 36.976562 C 670.410156 36.476562 670.238281 36.070312 669.894531 35.757812 C 669.550781 35.445312 668.996094 35.191406 668.238281 34.992188 L 666.722656 34.585938 C 665.511719 34.273438 664.652344 33.96875 664.144531 33.664062 C 663.632812 33.363281 663.230469 33 662.941406 32.570312 C 662.648438 32.144531 662.503906 31.617188 662.503906 30.992188 C 662.503906 29.835938 662.914062 28.957031 663.738281 28.351562 C 664.558594 27.75 665.761719 27.445312 667.347656 27.445312 C 668.742188 27.445312 669.851562 27.691406 670.675781 28.179688 C 671.496094 28.671875 672.019531 29.457031 672.238281 30.539062 L 670.347656 30.773438 C 670.230469 30.210938 669.914062 29.785156 669.394531 29.492188 C 668.882812 29.191406 668.199219 29.039062 667.347656 29.039062 C 666.386719 29.039062 665.679688 29.1875 665.222656 29.476562 C 664.773438 29.757812 664.550781 30.191406 664.550781 30.773438 C 664.550781 31.140625 664.644531 31.441406 664.832031 31.679688 C 665.019531 31.910156 665.292969 32.109375 665.660156 32.273438 C 666.035156 32.429688 666.808594 32.65625 667.988281 32.945312 C 669.101562 33.226562 669.902344 33.488281 670.394531 33.726562 C 670.894531 33.96875 671.285156 34.234375 671.566406 34.523438 C 671.855469 34.804688 672.082031 35.140625 672.238281 35.523438 C 672.394531 35.898438 672.472656 36.332031 672.472656 36.820312 Z M 676.550781 33.914062 C 676.550781 35.601562 676.816406 36.851562 677.347656 37.664062 C 677.878906 38.476562 678.679688 38.882812 679.753906 38.882812 C 680.503906 38.882812 681.128906 38.679688 681.628906 38.273438 C 682.136719 37.867188 682.449219 37.242188 682.566406 36.398438 L 684.707031 36.539062 C 684.539062 37.757812 684.019531 38.734375 683.144531 39.460938 C 682.269531 40.191406 681.160156 40.554688 679.816406 40.554688 C 678.042969 40.554688 676.691406 40 675.753906 38.882812 C 674.816406 37.757812 674.347656 36.117188 674.347656 33.960938 C 674.347656 31.835938 674.816406 30.210938 675.753906 29.085938 C 676.691406 27.960938 678.035156 27.398438 679.785156 27.398438 C 681.085938 27.398438 682.164062 27.738281 683.019531 28.414062 C 683.871094 29.082031 684.410156 30.007812 684.628906 31.195312 L 682.457031 31.351562 C 682.351562 30.65625 682.074219 30.097656 681.628906 29.679688 C 681.179688 29.265625 680.550781 29.054688 679.738281 29.054688 C 678.613281 29.054688 677.800781 29.429688 677.300781 30.179688 C 676.800781 30.921875 676.550781 32.164062 676.550781 33.914062 Z M 697.675781 33.960938 C 697.675781 36.179688 697.183594 37.835938 696.207031 38.929688 C 695.226562 40.015625 693.808594 40.554688 691.957031 40.554688 C 690.101562 40.554688 688.699219 39.992188 687.753906 38.867188 C 686.816406 37.734375 686.347656 36.097656 686.347656 33.960938 C 686.347656 29.585938 688.238281 27.398438 692.019531 27.398438 C 693.957031 27.398438 695.382812 27.9375 696.300781 29.007812 C 697.214844 30.070312 697.675781 31.722656 697.675781 33.960938 Z M 695.457031 33.960938 C 695.457031 32.210938 695.195312 30.941406 694.675781 30.148438 C 694.152344 29.359375 693.285156 28.960938 692.066406 28.960938 C 690.824219 28.960938 689.929688 29.367188 689.378906 30.179688 C 688.824219 30.984375 688.550781 32.242188 688.550781 33.960938 C 688.550781 35.640625 688.820312 36.898438 689.363281 37.742188 C 689.914062 38.578125 690.769531 38.992188 691.925781 38.992188 C 693.195312 38.992188 694.101562 38.585938 694.644531 37.773438 C 695.183594 36.960938 695.457031 35.691406 695.457031 33.960938 Z M 700.351562 40.320312 L 700.351562 30.585938 C 700.351562 29.703125 700.324219 28.71875 700.273438 27.632812 L 702.273438 27.632812 C 702.335938 29.070312 702.367188 29.9375 702.367188 30.226562 L 702.414062 30.226562 C 702.746094 29.144531 703.132812 28.40625 703.570312 28.007812 C 704.007812 27.601562 704.621094 27.398438 705.414062 27.398438 C 705.695312 27.398438 705.980469 27.441406 706.273438 27.523438 L 706.273438 29.460938 C 705.992188 29.378906 705.617188 29.335938 705.148438 29.335938 C 704.273438 29.335938 703.605469 29.71875 703.148438 30.476562 C 702.6875 31.226562 702.460938 32.304688 702.460938 33.710938 L 702.460938 40.320312 Z M 709.90625 34.429688 C 709.90625 35.878906 710.207031 37 710.8125 37.789062 C 711.414062 38.582031 712.296875 38.976562 713.453125 38.976562 C 714.359375 38.976562 715.085938 38.796875 715.640625 38.429688 C 716.191406 38.054688 716.566406 37.585938 716.765625 37.023438 L 718.609375 37.554688 C 717.859375 39.554688 716.140625 40.554688 713.453125 40.554688 C 711.578125 40.554688 710.144531 40 709.15625 38.882812 C 708.175781 37.757812 707.6875 36.097656 707.6875 33.898438 C 707.6875 31.804688 708.175781 30.203125 709.15625 29.085938 C 710.144531 27.960938 711.546875 27.398438 713.359375 27.398438 C 717.085938 27.398438 718.953125 29.648438 718.953125 34.148438 L 718.953125 34.429688 Z M 716.78125 32.804688 C 716.65625 31.472656 716.3125 30.5 715.75 29.882812 C 715.1875 29.269531 714.378906 28.960938 713.328125 28.960938 C 712.304688 28.960938 711.492188 29.304688 710.890625 29.992188 C 710.296875 30.671875 709.976562 31.609375 709.9375 32.804688 Z M 571.976562 18.59375 \"/>\n<path style=\"fill:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:0.247059;stroke-miterlimit:10;\" d=\"M 29 270.5 L 29 279.839844 M 29 32 L 29 269.5 \" transform=\"matrix(2,0,0,2,0,0)\"/>\n<path style=\"fill:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:0.0980392;stroke-miterlimit:10;\" d=\"M 218.5 270.5 L 218.5 279.839844 M 218.5 32 L 218.5 269.5 \" transform=\"matrix(2,0,0,2,0,0)\"/>\n<path style=\"fill:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:0.0980392;stroke-miterlimit:10;\" d=\"M 407.5 270.5 L 407.5 279.839844 M 407.5 32 L 407.5 269.5 \" transform=\"matrix(2,0,0,2,0,0)\"/>\n<path style=\"fill:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:0.0980392;stroke-miterlimit:10;\" d=\"M 597 270.5 L 597 279.839844 M 597 32 L 597 269.5 \" transform=\"matrix(2,0,0,2,0,0)\"/>\n<path style=\"fill:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:0.0980392;stroke-miterlimit:10;\" d=\"M 28.5 270 L 597.5 270 \" transform=\"matrix(2,0,0,2,0,0)\"/>\n<path style=\" stroke:none;fill-rule:nonzero;fill:rgb(40%,40%,40%);fill-opacity:1;\" d=\"M 235.949219 567.710938 L 235.949219 582.398438 L 233.730469 582.398438 L 233.730469 567.710938 L 228.058594 567.710938 L 228.058594 565.882812 L 241.621094 565.882812 L 241.621094 567.710938 Z M 245.890625 571.882812 C 246.335938 571.0625 246.878906 570.457031 247.515625 570.070312 C 248.160156 569.675781 248.96875 569.476562 249.9375 569.476562 C 251.3125 569.476562 252.328125 569.820312 252.984375 570.507812 C 253.640625 571.195312 253.96875 572.34375 253.96875 573.945312 L 253.96875 582.398438 L 251.84375 582.398438 L 251.84375 574.351562 C 251.84375 573.46875 251.757812 572.8125 251.59375 572.382812 C 251.425781 571.945312 251.15625 571.628906 250.78125 571.429688 C 250.40625 571.222656 249.890625 571.117188 249.234375 571.117188 C 248.234375 571.117188 247.4375 571.460938 246.84375 572.148438 C 246.25 572.835938 245.953125 573.757812 245.953125 574.914062 L 245.953125 582.398438 L 243.84375 582.398438 L 243.84375 565.007812 L 245.953125 565.007812 L 245.953125 569.523438 C 245.953125 570.003906 245.9375 570.5 245.90625 571.007812 C 245.875 571.519531 245.859375 571.8125 245.859375 571.882812 Z M 259.207031 569.710938 L 259.207031 577.757812 C 259.207031 578.59375 259.285156 579.242188 259.441406 579.710938 C 259.605469 580.171875 259.867188 580.503906 260.222656 580.710938 C 260.585938 580.910156 261.117188 581.007812 261.816406 581.007812 C 262.824219 581.007812 263.621094 580.660156 264.207031 579.960938 C 264.800781 579.265625 265.097656 578.300781 265.097656 577.070312 L 265.097656 569.710938 L 267.207031 569.710938 L 267.207031 579.695312 C 267.207031 581.164062 267.226562 582.066406 267.269531 582.398438 L 265.285156 582.398438 C 265.273438 582.359375 265.261719 582.253906 265.253906 582.085938 C 265.253906 581.910156 265.242188 581.710938 265.222656 581.492188 C 265.210938 581.265625 265.199219 580.84375 265.191406 580.226562 L 265.160156 580.226562 C 264.667969 581.101562 264.105469 581.722656 263.472656 582.085938 C 262.835938 582.449219 262.042969 582.632812 261.097656 582.632812 C 259.710938 582.632812 258.695312 582.289062 258.050781 581.601562 C 257.402344 580.90625 257.082031 579.757812 257.082031 578.164062 L 257.082031 569.710938 Z M 227.511719 560.671875 \"/>\n<path style=\" stroke:none;fill-rule:nonzero;fill:rgb(40%,40%,40%);fill-opacity:1;\" d=\"M 616.3125 567.710938 L 616.3125 573.851562 L 625.53125 573.851562 L 625.53125 575.710938 L 616.3125 575.710938 L 616.3125 582.398438 L 614.078125 582.398438 L 614.078125 565.882812 L 625.8125 565.882812 L 625.8125 567.710938 Z M 628.441406 582.398438 L 628.441406 572.664062 C 628.441406 571.78125 628.414062 570.796875 628.363281 569.710938 L 630.363281 569.710938 C 630.425781 571.148438 630.457031 572.015625 630.457031 572.304688 L 630.503906 572.304688 C 630.835938 571.222656 631.222656 570.484375 631.660156 570.085938 C 632.097656 569.679688 632.710938 569.476562 633.503906 569.476562 C 633.785156 569.476562 634.070312 569.519531 634.363281 569.601562 L 634.363281 571.539062 C 634.082031 571.457031 633.707031 571.414062 633.238281 571.414062 C 632.363281 571.414062 631.695312 571.796875 631.238281 572.554688 C 630.777344 573.304688 630.550781 574.382812 630.550781 575.789062 L 630.550781 582.398438 Z M 636.371094 582.398438 L 636.371094 569.710938 L 638.480469 569.710938 L 638.480469 582.398438 Z M 636.371094 567.023438 L 636.371094 565.007812 L 638.480469 565.007812 L 638.480469 567.023438 Z M 612.109375 560.671875 \"/>\n<path style=\" stroke:none;fill-rule:nonzero;fill:rgb(40%,40%,40%);fill-opacity:1;\" d=\"M 1001.609375 577.835938 C 1001.609375 579.359375 1001.007812 580.539062 999.8125 581.382812 C 998.625 582.21875 996.953125 582.632812 994.796875 582.632812 C 990.765625 582.632812 988.429688 581.234375 987.796875 578.429688 L 989.96875 578.007812 C 990.21875 579 990.75 579.726562 991.5625 580.195312 C 992.375 580.65625 993.476562 580.882812 994.875 580.882812 C 996.320312 580.882812 997.4375 580.640625 998.21875 580.148438 C 999 579.648438 999.390625 578.921875 999.390625 577.960938 C 999.390625 577.421875 999.265625 576.984375 999.015625 576.648438 C 998.773438 576.304688 998.429688 576.023438 997.984375 575.804688 C 997.546875 575.585938 997.015625 575.40625 996.390625 575.257812 C 995.773438 575.113281 995.09375 574.953125 994.34375 574.773438 C 993.039062 574.492188 992.050781 574.207031 991.375 573.914062 C 990.695312 573.625 990.160156 573.300781 989.765625 572.945312 C 989.378906 572.59375 989.082031 572.175781 988.875 571.695312 C 988.664062 571.21875 988.5625 570.671875 988.5625 570.054688 C 988.5625 568.640625 989.101562 567.550781 990.1875 566.789062 C 991.269531 566.019531 992.820312 565.632812 994.84375 565.632812 C 996.71875 565.632812 998.148438 565.925781 999.140625 566.507812 C 1000.128906 567.082031 1000.820312 568.054688 1001.21875 569.429688 L 999.015625 569.820312 C 998.773438 568.945312 998.316406 568.3125 997.640625 567.914062 C 996.960938 567.519531 996.019531 567.320312 994.8125 567.320312 C 993.488281 567.320312 992.476562 567.539062 991.78125 567.976562 C 991.09375 568.414062 990.75 569.070312 990.75 569.945312 C 990.75 570.445312 990.882812 570.863281 991.15625 571.195312 C 991.425781 571.53125 991.8125 571.8125 992.3125 572.039062 C 992.820312 572.269531 993.835938 572.554688 995.359375 572.898438 C 995.859375 573.015625 996.359375 573.132812 996.859375 573.257812 C 997.367188 573.375 997.851562 573.515625 998.3125 573.679688 C 998.78125 573.847656 999.210938 574.046875 999.609375 574.27343\n... [truncated for demo: original body was 48273 characters]"
+            }
+          ]
+        },
+        {
+          "name": "Create chart short URL (POST /chart/create)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://quickchart.io/chart/create"
+            },
+            "description": "POST /chart/create: a POST to a collection that creates a new resource (a stored chart). The response is JSON containing a short URL to that resource, not the image itself. Note the real API answered 200 OK, not 201 Created.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"format\":\"png\",\"width\":600,\"height\":300,\"backgroundColor\":\"white\",\"chart\":{\"type\":\"bar\",\"data\":{\"labels\":[\"Thu\",\"Fri\",\"Sat\"],\"datasets\":[{\"label\":\"Harvest score\",\"data\":[85,40,90]}]}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example: 200 OK, JSON (real API response)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "https://quickchart.io/chart/create"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"format\":\"png\",\"width\":600,\"height\":300,\"backgroundColor\":\"white\",\"chart\":{\"type\":\"bar\",\"data\":{\"labels\":[\"Thu\",\"Fri\",\"Sat\"],\"datasets\":[{\"label\":\"Harvest score\",\"data\":[85,40,90]}]}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 19:13:33 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "99"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Vary",
+                  "value": "accept-encoding"
+                },
+                {
+                  "key": "Report-To",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=IPPRaj3ixIYxR%2FYI0LoASW1j6BU5578S8jO48GGnOI5JKQm9dL3TTKnIMrU4pJfQ0v0wxoiGe0b%2B%2BB4VdH7sm%2FfHuYfjMfOwI2bNFxcKcDNDnkD3LoNfqwGtHwBpliI%3D\"}]}"
+                },
+                {
+                  "key": "Nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "a602f8a3481b51a0-ZDM"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"success\":true,\"url\":\"https://quickchart.io/chart/render/zf-37139fd5-b45b-43a6-9acf-1cc92815a012\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. GeoNames",
+      "item": [
+        {
+          "name": "Villages starting with برق",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://api.geonames.org/searchJSON?name_startsWith=برق&country=PS&featureClass=P&maxRows=5&lang=ar&username={{geonames_username}}"
+            },
+            "description": "Root URL http://api.geonames.org, path /searchJSON, GET. name_startsWith gives search-as-you-type; country=PS and featureClass=P keep it to Palestinian towns and villages. Needs a free GeoNames username."
+          },
+          "response": [
+            {
+              "name": "Example: 200 OK (real API response)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://api.geonames.org/searchJSON?name_startsWith=برق&country=PS&featureClass=P&maxRows=5&lang=ar&username={{geonames_username}}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json;charset=UTF-8"
+                }
+              ],
+              "body": "{\n  \"totalResultsCount\": 3,\n  \"geonames\": [\n    {\n      \"adminCode1\": \"WE\",\n      \"lng\": \"35.19263\",\n      \"geonameId\": 284196,\n      \"toponymName\": \"Burqah\",\n      \"countryId\": \"6254930\",\n      \"fcl\": \"P\",\n      \"population\": 3631,\n      \"countryCode\": \"PS\",\n      \"name\": \"برقة\",\n      \"fclName\": \"city, village,...\",\n      \"adminCodes1\": {},\n      \"countryName\": \"فلسطين\",\n      \"fcodeName\": \"populated place\",\n      \"adminName1\": \"الضفة الغربية\",\n      \"lat\": \"32.30177\",\n      \"fcode\": \"PPL\"\n    },\n    {\n      \"adminCode1\": \"WE\",\n      \"lng\": \"35.2543\",\n      \"geonameId\": 284197,\n      \"toponymName\": \"Burqah\",\n      \"countryId\": \"6254930\",\n      \"fcl\": \"P\",\n      \"population\": 2238,\n      \"countryCode\": \"PS\",\n      \"name\": \"برقة\",\n      \"fclName\": \"city, village,...\",\n      \"adminCodes1\": {},\n      \"countryName\": \"فلسطين\",\n      \"fcodeName\": \"populated place\",\n      \"adminName1\": \"الضفة الغربية\",\n      \"lat\": \"31.89682\",\n      \"fcode\": \"PPL\"\n    },\n    {\n      \"adminCode1\": \"WE\",\n      \"lng\": \"35.26076\",\n      \"geonameId\": 284194,\n      \"toponymName\": \"Birqīn\",\n      \"countryId\": \"6254930\",\n      \"fcl\": \"P\",\n      \"population\": 5730,\n      \"countryCode\": \"PS\",\n      \"name\": \"برقين\",\n      \"fclName\": \"city, village,...\",\n      \"adminCodes1\": {},\n      \"countryName\": \"فلسطين\",\n      \"fcodeName\": \"populated place\",\n      \"adminName1\": \"الضفة الغربية\",\n      \"lat\": \"32.45461\",\n      \"fcode\": \"PPL\"\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
